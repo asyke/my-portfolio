@@ -17,11 +17,38 @@ export const siteData = {
     label: "GitLab",
     href: "https://gitlab.com/asyke",
   },
+  experience: {
+    heading: "Recent Experience",
+    roles: [
+      {
+        company: "Eidra",
+        title: "Web Developer",
+        dates: "2025–Present",
+        summary:
+          "At Eidra I build and maintain enterprise Next.js and TypeScript applications, working across backend service integrations and cloud migrations. Day to day that includes authentication and session management, automated testing and CI/CD improvements, plus production reliability work that keeps systems steady after release.",
+        tech: [
+          "Next.js",
+          "TypeScript",
+          "Backend integrations",
+          "Auth · sessions",
+          "CI/CD",
+          "Cloud migrations",
+        ],
+      },
+      {
+        company: "Genpact",
+        title: "Software Engineer",
+        dates: "2023–2025",
+        summary:
+          "At Genpact I worked on enterprise insurance applications with Angular, TypeScript, Node.js, and Go. The role centered on application security and complex technical problem-solving, while also supporting cloud infrastructure and the software delivery practices used across the broader engineering organization.",
+        tech: ["Angular", "TypeScript", "Node.js", "Go", "Application security", "Cloud delivery"],
+      },
+    ],
+  },
   background: {
     heading: "Background",
     paragraphs: [
-      "I work on enterprise web applications as a full-stack engineer: React, Angular, Next.js, and TypeScript on the client; backend services and API integrations behind them; authentication and authorization when access has to be correct; and the cloud, CI/CD, and automated end-to-end tests that keep delivery moving.",
-      "That same practice shows up in products I ship myself. I own the interface, the processing path, deployment, and the privacy and reliability choices users notice. Day to day that includes production troubleshooting, cross-functional collaboration, code review, and technical decisions that have to hold after launch.",
+      "Alongside employer work I ship independent products end to end: the interface, the processing path, deployment, and the privacy and reliability choices users notice. That practice includes production troubleshooting, cross-functional collaboration, code review, and technical decisions that have to hold after launch.",
     ],
   },
   products: [

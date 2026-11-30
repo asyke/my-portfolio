@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concept A · Precision Field — Asylbek Ibrakhimov</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0b0d;
+        --bg-elev: #111318;
+        --line: rgba(255, 255, 255, 0.08);
+        --ink: #f4f1ea;
+        --muted: #9a958c;
+        --accent: #c8f542;
+        --accent-dim: rgba(200, 245, 66, 0.14);
+        --serif: "Instrument Serif", Georgia, serif;
+        --sans: "Instrument Sans", system-ui, sans-serif;
+        --pad: clamp(1.25rem, 4vw, 3rem);
+        --max: 1120px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        color: var(--accent);
+      }
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .shell {
+        width: min(100% - var(--pad) * 2, var(--max));
+        margin-inline: auto;
+      }
+
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(12px);
+        background: rgba(10, 11, 13, 0.82);
+        border-bottom: 1px solid var(--line);
+      }
+      .top__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem 0;
+        width: min(100% - var(--pad) * 2, var(--max));
+        margin-inline: auto;
+      }
+      .mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        font-weight: 600;
+        font-size: 0.92rem;
+        letter-spacing: -0.02em;
+      }
+      .mark__dot {
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 999px;
+        background: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-dim);
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1.1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .hero {
+        padding: clamp(3.5rem, 10vw, 7rem) 0 4rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero__grid {
+        display: grid;
+        gap: 2.5rem;
+      }
+      @media (min-width: 900px) {
+        .hero__grid {
+          grid-template-columns: 1.35fr 0.9fr;
+          align-items: end;
+        }
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+      }
+      .hero h1 {
+        margin: 0;
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(3.2rem, 8vw, 5.6rem);
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+      }
+      .hero h1 em {
+        font-style: italic;
+        color: var(--muted);
+      }
+      .hero__lede {
+        margin: 1.4rem 0 0;
+        max-width: 38rem;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .hero__cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.75rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.7rem 1.1rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        font-size: 0.92rem;
+        font-weight: 550;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .btn--primary {
+        background: var(--accent);
+        color: #111;
+        border-color: transparent;
+      }
+      .btn--primary:hover {
+        color: #111;
+        filter: brightness(1.05);
+      }
+      .btn--ghost:hover {
+        border-color: rgba(255, 255, 255, 0.25);
+        color: var(--ink);
+      }
+      .hero__panel {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background:
+          linear-gradient(160deg, rgba(200, 245, 66, 0.06), transparent 42%),
+          var(--bg-elev);
+        padding: 1.25rem;
+      }
+      .hero__panel h2 {
+        margin: 0 0 0.85rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .stat {
+        display: grid;
+        gap: 0.85rem;
+      }
+      .stat__row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.92rem;
+      }
+      .stat__row:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+      .stat__k {
+        color: var(--muted);
+      }
+      .stat__v {
+        font-weight: 560;
+        text-align: right;
+      }
+
+      section {
+        padding: clamp(3rem, 7vw, 5rem) 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .sec__label {
+        margin: 0 0 1.5rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .roles {
+        display: grid;
+        gap: 0;
+      }
+      .role {
+        display: grid;
+        gap: 1rem;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--line);
+      }
+      @media (min-width: 800px) {
+        .role {
+          grid-template-columns: 11rem 1fr;
+          gap: 2rem;
+        }
+      }
+      .role__co {
+        font-family: var(--serif);
+        font-size: 1.55rem;
+        margin: 0;
+      }
+      .role__meta {
+        margin: 0.25rem 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .role p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 58ch;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin: 0.9rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .chips li {
+        font-size: 0.75rem;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.28rem 0.65rem;
+      }
+
+      .flagship {
+        display: grid;
+        gap: 1.75rem;
+      }
+      @media (min-width: 980px) {
+        .flagship {
+          grid-template-columns: 1.05fr 0.95fr;
+          align-items: start;
+        }
+      }
+      .flagship__badge {
+        display: inline-flex;
+        margin-bottom: 0.75rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        background: var(--accent-dim);
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .flagship h3 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      .flagship__copy p {
+        color: var(--muted);
+        max-width: 48ch;
+      }
+      .flagship__copy p + p {
+        margin-top: 0.85rem;
+      }
+      .flagship__media {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        background: #000;
+      }
+      .flagship__media img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .arch {
+        margin-top: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1rem;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .arch svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      details {
+        margin-top: 1rem;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 560;
+        color: var(--ink);
+      }
+      details ul {
+        margin: 0.75rem 0 0;
+        padding-left: 1.1rem;
+        color: var(--muted);
+      }
+      details li + li {
+        margin-top: 0.35rem;
+      }
+
+      .products {
+        display: grid;
+        gap: 1rem;
+      }
+      @media (min-width: 800px) {
+        .products {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .product {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--bg-elev);
+        transition: border-color 0.15s ease;
+      }
+      .product:hover {
+        border-color: rgba(200, 245, 66, 0.35);
+      }
+      .product img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-bottom: 1px solid var(--line);
+      }
+      .product__body {
+        padding: 1.15rem 1.2rem 1.35rem;
+      }
+      .product h3 {
+        margin: 0 0 0.45rem;
+        font-size: 1.2rem;
+      }
+      .product p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .product a.more {
+        display: inline-block;
+        margin-top: 0.9rem;
+        color: var(--accent);
+        font-weight: 560;
+        font-size: 0.9rem;
+      }
+
+      .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .contact h2 {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 400;
+      }
+      .contact__links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem 1.25rem;
+        color: var(--muted);
+      }
+      footer {
+        padding: 1.5rem 0 2.5rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .proto-tag {
+        position: fixed;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        z-index: 50;
+        background: var(--accent);
+        color: #111;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 0.4rem 0.65rem;
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="proto-tag">Concept A · Precision Field</div>
+    <header class="top">
+      <div class="top__inner">
+        <a class="mark" href="#top"
+          ><span class="mark__dot" aria-hidden="true"></span> Asylbek Ibrakhimov</a
+        >
+        <nav aria-label="Primary">
+          <ul class="nav">
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="mailto:asylbek.ibrahimov@gmail.com">Email</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="shell hero__grid">
+          <div>
+            <p class="eyebrow">Full-stack software engineer · Chicago</p>
+            <h1>Build the interface.<br /><em>Own the system.</em></h1>
+            <p class="hero__lede">
+              I build reliable web applications and independent products — from
+              the screens people use to the services, jobs, and delivery paths
+              that keep them running.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#pdflines">View PDFLines</a>
+              <a class="btn btn--ghost" href="#experience">Recent experience</a>
+            </div>
+          </div>
+          <aside class="hero__panel" aria-label="Selected focus">
+            <h2>Currently</h2>
+            <div class="stat">
+              <div class="stat__row">
+                <span class="stat__k">Role</span>
+                <span class="stat__v">Web Developer, Eidra</span>
+              </div>
+              <div class="stat__row">
+                <span class="stat__k">Flagship</span>
+                <span class="stat__v">PDFLines</span>
+              </div>
+              <div class="stat__row">
+                <span class="stat__k">Focus</span>
+                <span class="stat__v">Async jobs · SSE · privacy</span>
+              </div>
+              <div class="stat__row">
+                <span class="stat__k">Stack signal</span>
+                <span class="stat__v">Next.js 16 · Redis · Workers</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="shell">
+          <h2 class="sec__label">Recent Experience</h2>
+          <div class="roles">
+            <article class="role">
+              <div>
+                <h3 class="role__co">Eidra</h3>
+                <p class="role__meta">Web Developer · 2025–Present</p>
+              </div>
+              <div>
+                <p>
+                  At Eidra I build and maintain enterprise Next.js and TypeScript
+                  applications, working across backend service integrations and
+                  cloud migrations. Day to day that includes authentication and
+                  session management, automated testing and CI/CD improvements,
+                  plus production reliability work that keeps systems steady after
+                  release.
+                </p>
+                <ul class="chips">
+                  <li>Next.js</li>
+                  <li>TypeScript</li>
+                  <li>Backend integrations</li>
+                  <li>Auth · sessions</li>
+                  <li>CI/CD</li>
+                  <li>Cloud migrations</li>
+                </ul>
+              </div>
+            </article>
+            <article class="role">
+              <div>
+                <h3 class="role__co">Genpact</h3>
+                <p class="role__meta">Software Engineer · 2023–2025</p>
+              </div>
+              <div>
+                <p>
+                  At Genpact I worked on enterprise insurance applications with
+                  Angular, TypeScript, Node.js, and Go. The role centered on
+                  application security and complex technical problem-solving,
+                  while also supporting cloud infrastructure and the software
+                  delivery practices used across the broader engineering
+                  organization.
+                </p>
+                <ul class="chips">
+                  <li>Angular</li>
+                  <li>TypeScript</li>
+                  <li>Node.js</li>
+                  <li>Go</li>
+                  <li>Application security</li>
+                  <li>Cloud delivery</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="work">
+        <div class="shell">
+          <h2 class="sec__label">Selected Work</h2>
+          <article id="pdflines" class="flagship">
+            <div class="flagship__copy">
+              <span class="flagship__badge">Flagship</span>
+              <h3>PDFLines</h3>
+              <p>
+                People need to merge, convert, compress, or sign a PDF without
+                creating an account or accepting a watermark.
+              </p>
+              <p>
+                I designed and built the product end to end: Next.js 16 UI,
+                Express API, Redis-backed jobs, SSE progress, Adobe integrations,
+                internationalization, and a readable file lifecycle.
+              </p>
+              <div class="arch" aria-label="PDFLines request path">
+                <svg viewBox="0 0 520 170" role="img">
+                  <title>PDFLines request path</title>
+                  <rect x="8" y="58" width="90" height="44" rx="8" fill="#16181d" stroke="#2a2e36" />
+                  <text x="53" y="85" text-anchor="middle" fill="#f4f1ea" font-size="12" font-family="Instrument Sans">Browser</text>
+                  <path d="M102 80 H138" stroke="#c8f542" stroke-width="1.5" />
+                  <rect x="138" y="38" width="110" height="44" rx="8" fill="#16181d" stroke="#2a2e36" />
+                  <text x="193" y="58" text-anchor="middle" fill="#f4f1ea" font-size="12" font-family="Instrument Sans">Next.js</text>
+                  <text x="193" y="74" text-anchor="middle" fill="#9a958c" font-size="10" font-family="Instrument Sans">Netlify</text>
+                  <rect x="138" y="98" width="110" height="44" rx="8" fill="#16181d" stroke="#2a2e36" />
+                  <text x="193" y="118" text-anchor="middle" fill="#f4f1ea" font-size="12" font-family="Instrument Sans">Express</text>
+                  <text x="193" y="134" text-anchor="middle" fill="#9a958c" font-size="10" font-family="Instrument Sans">Render</text>
+                  <path d="M248 60 H286" stroke="#c8f542" stroke-width="1.5" />
+                  <path d="M248 120 H286" stroke="#c8f542" stroke-width="1.5" />
+                  <rect x="286" y="58" width="100" height="64" rx="8" fill="#16181d" stroke="#c8f542" />
+                  <text x="336" y="88" text-anchor="middle" fill="#f4f1ea" font-size="12" font-family="Instrument Sans">Redis</text>
+                  <text x="336" y="104" text-anchor="middle" fill="#9a958c" font-size="10" font-family="Instrument Sans">jobs · SSE</text>
+                  <path d="M386 90 H424" stroke="#c8f542" stroke-width="1.5" />
+                  <rect x="424" y="58" width="88" height="64" rx="8" fill="#16181d" stroke="#2a2e36" />
+                  <text x="468" y="88" text-anchor="middle" fill="#f4f1ea" font-size="12" font-family="Instrument Sans">Adobe</text>
+                  <text x="468" y="104" text-anchor="middle" fill="#9a958c" font-size="10" font-family="Instrument Sans">PDF Svcs</text>
+                </svg>
+              </div>
+              <details>
+                <summary>Engineering notes</summary>
+                <ul>
+                  <li>Redis stores job state and the processing queue.</li>
+                  <li>Progress streams over SSE; start is idempotent.</li>
+                  <li>Browser-side image-to-PDF when eligible; Adobe for Office export.</li>
+                  <li>Temporary uploads and downloads expire on a published schedule.</li>
+                </ul>
+              </details>
+              <p style="margin-top: 1rem">
+                <a class="btn btn--primary" href="https://www.pdflines.com" target="_blank" rel="noreferrer">Visit PDFLines</a>
+              </p>
+            </div>
+            <figure class="flagship__media">
+              <img src="../src/assets/work/pdflines.webp" alt="PDFLines homepage showing free online PDF tools" />
+            </figure>
+          </article>
+
+          <div class="products" style="margin-top: 2rem">
+            <article class="product">
+              <img src="../src/assets/work/whatismyiper.webp" alt="WhatIsMyIPer homepage" />
+              <div class="product__body">
+                <h3>WhatIsMyIPer</h3>
+                <p>
+                  IP and network context from Cloudflare Workers — server-rendered
+                  answer first, curl-friendly text and JSON, no ad theater.
+                </p>
+                <a class="more" href="https://whatismyiper.com" target="_blank" rel="noreferrer">Visit WhatIsMyIPer →</a>
+              </div>
+            </article>
+            <article class="product">
+              <img src="../src/assets/work/math-ort.webp" alt="Math ORT homepage" />
+              <div class="product__body">
+                <h3>Math ORT</h3>
+                <p>
+                  Full-stack ЖРТ exam prep: React client, Node API, MongoDB,
+                  SendGrid auth mail, and GitLab CI delivery.
+                </p>
+                <a class="more" href="https://math-ort.netlify.app/" target="_blank" rel="noreferrer">Visit Math ORT →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="shell contact">
+          <h2>Let’s talk.</h2>
+          <div class="contact__links">
+            <a href="mailto:asylbek.ibrahimov@gmail.com">asylbek.ibrahimov@gmail.com</a>
+            <a href="https://linkedin.com/in/asylbek-ibrakhimov" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/asyke" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://gitlab.com/asyke" target="_blank" rel="noreferrer">GitLab</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="shell">Prototype only · not production</footer>
+  </body>
+</html>

@@ -16,6 +16,9 @@ function Header() {
           <nav aria-label="Primary">
             <ul className="site-header__links">
               <li>
+                <a href="#experience">Experience</a>
+              </li>
+              <li>
                 <a href="#work">Work</a>
               </li>
               <li>

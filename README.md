@@ -4,6 +4,8 @@ Personal site for Asylbek Ibrakhimov, a full-stack software engineer in Chicago.
 
 Live: [https://asylbek.dev](https://asylbek.dev) · Netlify: [https://asylbek.netlify.app](https://asylbek.netlify.app)
 
+**Agent handoff:** see [`docs/HANDOFF.md`](docs/HANDOFF.md) on branch `feature/atlas-folio-redesign` for redesign status, design direction (Atlas Folio hybrid), and remaining tasks.
+
 ## Stack
 
 - React 19

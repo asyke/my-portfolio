@@ -10,6 +10,26 @@ test("site identity is complete", () => {
   assert.match(siteData.emailHref, /^mailto:/);
 });
 
+test("recent experience covers two employers only", () => {
+  assert.equal(siteData.experience.heading, "Recent Experience");
+  assert.equal(siteData.experience.roles.length, 2);
+
+  const [eidra, genpact] = siteData.experience.roles;
+  assert.equal(eidra.company, "Eidra");
+  assert.equal(eidra.title, "Web Developer");
+  assert.equal(eidra.dates, "2025–Present");
+  assert.equal(genpact.company, "Genpact");
+  assert.equal(genpact.title, "Software Engineer");
+  assert.equal(genpact.dates, "2023–2025");
+
+  for (const role of siteData.experience.roles) {
+    const words = role.summary.trim().split(/\s+/).length;
+    assert.ok(words >= 40 && words <= 60, `${role.company} summary has ${words} words`);
+    assert.ok(role.tech.length >= 3);
+    assert.doesNotMatch(role.summary, /\b(client|confidential|internal)\b/i);
+  }
+});
+
 test("featured products stay real and ordered", () => {
   assert.deepEqual(
     siteData.products.map((product) => product.id),
