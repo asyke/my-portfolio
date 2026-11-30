@@ -1,26 +1,19 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import Nav from "./components/Nav";
-import Projects from "./components/Projects";
-import Footer from "./components/Footer";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Work from "./components/Work";
+import Stack from "./components/Stack";
+import Close from "./components/Close";
 
 function App() {
   return (
-    <div className="app-wrapper">
-      <Router>
-        <Nav />
-        <main className="page-content">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
-      </Router>
-      <Footer />
+    <div id="top" className="site-shell">
+      <Header />
+      <main className="site-main">
+        <Hero />
+        <Work />
+        <Stack />
+        <Close />
+      </main>
     </div>
   );
 }

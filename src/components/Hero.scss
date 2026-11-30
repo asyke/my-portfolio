@@ -1,0 +1,35 @@
+.hero {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero__name {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: var(--prose-measure);
+}
+
+.hero__role {
+  margin-top: var(--space-4);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hero__line {
+  margin-top: var(--space-3);
+  max-width: var(--prose-measure);
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-9);
+  }
+}

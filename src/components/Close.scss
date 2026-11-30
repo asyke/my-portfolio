@@ -1,0 +1,26 @@
+.close {
+  margin-top: var(--space-9);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--rule);
+}
+
+.close__heading {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: var(--space-5);
+}
+
+.close__line {
+  max-width: var(--prose-measure);
+  font-size: 1.0625rem;
+}
+
+.close__copy {
+  margin-top: var(--space-7);
+  font-size: 0.875rem;
+  color: var(--muted);
+}

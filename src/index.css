@@ -1,189 +1,145 @@
 :root {
-  --light-bg: #f9fafb;
-  --light-text: #111827;
-  --dark-bg: #0f172a;
-  --dark-text: #f1f5f9;
+  --paper: #f6f4ef;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --rule: #e7e2d9;
+  --surface: #fffcf8;
+  --focus: #1c1917;
 
-  --primary-accent: #a5d7e8;
-  --link-color: #646cff;
-  --link-hover: #535bf2;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 
-  --nav-bg: #ffffff;
-  --nav-link: #1e293b;
-  --bg-main: #f3f4f6;
-  --card-bg: #ffffff;
-  --text-primary: #111827;
-  --text-secondary: #6b7280;
-  --footer-bg: #f9fafb;
-  --footer-text: #1f2937;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
 
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  --content-width: 1120px;
+  --prose-measure: 68ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
   font-weight: 400;
+  line-height: 1.6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* =============================
-   Theme Modes
-============================= */
-
-body.light {
-  background-color: var(--light-bg);
-  color: var(--light-text);
+#root {
+  min-height: 100vh;
 }
 
-body.dark {
-  background-color: var(--dark-bg);
-  color: var(--dark-text);
-
-  --nav-bg: #0f172a;
-  --nav-link: #e2e8f0;
-  --bg-main: #1e293b;
-  --card-bg: #1e293b;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --footer-bg: #111827;
-  --footer-text: #e5e7eb;
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
 }
 
-/* =============================
-   Typography
-============================= */
-
-h1 {
-  font-size: 3.2rem;
-  line-height: 1.1;
-  margin-bottom: 1rem;
-}
-
-p {
-  font-size: 1rem;
-  line-height: 1.6;
-  color: inherit;
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 a {
-  font-weight: 500;
-  color: var(--link-color);
-  text-decoration: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
+
 a:hover {
-  color: var(--link-hover);
+  color: var(--muted);
 }
 
-/* =============================
-   Theme Toggle
-============================= */
-
-.theme-toggle {
-  background: transparent;
-  border: none;
-  font-size: 1.5rem;
-  cursor: pointer;
-  color: inherit;
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
-/* =============================
-   Buttons
-============================= */
-
-button,
-.cta-button {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  background-color: var(--primary-accent);
-  color: #002b5b;
-  transition: 0.3s ease-in-out;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.cta-button:hover,
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  text-decoration: none;
+  transform: translateY(-200%);
 }
 
-/* =============================
-   Layout Helpers
-============================= */
-
-.app {
-  padding: 1rem;
-  text-align: center;
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
 
-.page {
-  min-height: calc(100vh - 60px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
-  text-align: center;
-  background-color: var(--bg-main);
+.site-shell {
+  min-height: 100vh;
 }
 
-/* =============================
-   Home Layout
-============================= */
-
-.home-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
+.site-main {
+  width: min(100% - var(--space-6), var(--content-width));
+  margin-inline: auto;
+  padding-bottom: var(--space-9);
 }
 
 @media (min-width: 768px) {
-  .home-content {
-    flex-direction: row;
-    justify-content: center;
-    gap: 3rem;
-  }
-}
-
-.avatar-zone {
-  margin-top: 2rem;
-}
-
-.avatar {
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  border: 4px solid var(--primary-accent);
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.avatar:hover {
-  transform: scale(1.05);
-}
-
-/* =============================
-   Responsive Typography
-============================= */
-
-@media (min-width: 768px) {
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  p {
-    font-size: 1.2rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  h1 {
-    font-size: 3rem;
-  }
-
-  p {
-    font-size: 1.3rem;
+  .site-main {
+    width: min(100% - var(--space-8), var(--content-width));
   }
 }
