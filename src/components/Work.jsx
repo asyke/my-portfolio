@@ -1,21 +1,23 @@
 import { site } from "../content/site";
+import ArchitectureDiagram from "./ArchitectureDiagram";
+import ExternalLink from "./ExternalLink";
 import "./Work.scss";
-
-function ExternalLink({ href, children }) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer">
-      {children}
-      <span className="visually-hidden"> opens in a new tab</span>
-    </a>
-  );
-}
 
 function Work() {
   return (
-    <section id="work" className="work" tabIndex={-1} aria-labelledby="work-heading">
+    <section
+      id="work"
+      className="work"
+      tabIndex={-1}
+      aria-labelledby="work-heading"
+    >
       <h2 id="work-heading" className="work__heading">
         Selected work
       </h2>
+      <p className="work__intro">
+        Three public products I designed and shipped. Each one is live, not a
+        tutorial demo.
+      </p>
 
       <div className="work__list">
         {site.products.map((product, index) => (
@@ -25,13 +27,31 @@ function Work() {
             className={`product ${index % 2 === 1 ? "product--reverse" : ""}`}
           >
             <div className="product__copy">
-              <h3 className="product__name">{product.name}</h3>
+              <h3 className="product__name">
+                {product.name}
+                {product.flagship ? (
+                  <span className="product__flag">Flagship</span>
+                ) : null}
+              </h3>
+              <p className="product__problem">{product.problem}</p>
               <p className="product__audience">{product.audience}</p>
+              <p className="product__owned">{product.owned}</p>
               <p className="product__story">{product.story}</p>
               {product.curl ? (
                 <pre className="product__curl">
                   <code>{product.curl}</code>
                 </pre>
+              ) : null}
+              {product.diagram ? <ArchitectureDiagram /> : null}
+              {product.architecture?.length ? (
+                <details className="product__details">
+                  <summary>Engineering notes</summary>
+                  <ul>
+                    {product.architecture.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </details>
               ) : null}
               <ul className="product__facts">
                 {product.facts.map((fact) => (
@@ -59,6 +79,8 @@ function Work() {
                 width={1200}
                 height={750}
                 loading={index === 0 ? "eager" : "lazy"}
+                fetchPriority={index === 0 ? "high" : "auto"}
+                decoding="async"
               />
             </figure>
           </article>

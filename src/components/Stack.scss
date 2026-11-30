@@ -11,6 +11,12 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
+  margin-bottom: var(--space-3);
+}
+
+.stack__intro {
+  max-width: var(--prose-measure);
+  color: var(--muted);
   margin-bottom: var(--space-5);
 }
 
@@ -27,12 +33,29 @@
 
 .stack__group dd {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.stack__items {
+  color: var(--ink);
+}
+
+.stack__note {
   color: var(--muted);
+  font-size: 0.9375rem;
 }
 
 @media (min-width: 768px) {
   .stack__groups {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stack__groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

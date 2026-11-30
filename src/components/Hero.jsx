@@ -1,4 +1,5 @@
 import { site } from "../content/site";
+import ExternalLink from "./ExternalLink";
 import "./Hero.scss";
 
 function Hero() {
@@ -9,6 +10,13 @@ function Hero() {
       </h1>
       <p className="hero__role">{site.role}</p>
       <p className="hero__line">{site.line}</p>
+      <p className="hero__links">
+        <a href="#work">Selected work</a>
+        {" · "}
+        <ExternalLink href={site.github.href}>{site.github.label}</ExternalLink>
+        {" · "}
+        <a href="#contact">Contact</a>
+      </p>
     </section>
   );
 }

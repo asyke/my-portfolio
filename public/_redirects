@@ -1,3 +1,5 @@
+https://www.asylbek.dev/*          https://asylbek.dev/:splat  301!
+https://asylbek.netlify.app/*      https://asylbek.dev/:splat  301!
 /about    /    301
 /projects /    301
 /contact  /    301

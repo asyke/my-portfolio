@@ -1,12 +1,65 @@
-# React + Vite
+# asylbek.dev
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal site for Asylbek Ibrakhimov, a full-stack software engineer in Chicago. The page presents selected public products, professional background, and contact links.
 
-Currently, two official plugins are available:
+Live: [https://asylbek.dev](https://asylbek.dev) · Netlify: [https://asylbek.netlify.app](https://asylbek.netlify.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## Expanding the ESLint configuration
+- React 19
+- Vite
+- SCSS
+- Netlify (static hosting, redirects, security headers)
 
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Architecture
+
+Single-page site composed from section components. Copy, URLs, and stack labels live in [`src/content/site.js`](src/content/site.js). Screenshots live in `src/assets/work/`.
+
+```
+Header → Hero → Selected work → Background → Stack → Contact
+```
+
+Old routes (`/about`, `/projects`, `/contact`) redirect to `/` via [`public/_redirects`](public/_redirects).
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Vite development server |
+| `npm run build` | Production build to `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | ESLint |
+| `npm test` | Content smoke tests |
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+Publish directory: `dist`.
+
+## Deployment
+
+Netlify builds with `npm run build` and publishes `dist`, configured in [`netlify.toml`](netlify.toml). Custom domain: `asylbek.dev` (and `www`).
+
+## Content
+
+Edit [`src/content/site.js`](src/content/site.js) for hero copy, product case notes, background, stack, and links. Replace WebP screenshots under `src/assets/work/` when product UIs change.
+
+## Accessibility
+
+- One `h1`, then section `h2`s and product `h3`s
+- Skip link to Selected work
+- Visible focus styles
+- External links announce a new tab
+- `prefers-reduced-motion` respected
+- Sticky header offset via `scroll-padding-top`

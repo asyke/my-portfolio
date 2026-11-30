@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Work from "./components/Work";
+import Background from "./components/Background";
 import Stack from "./components/Stack";
 import Close from "./components/Close";
 
@@ -11,6 +12,7 @@ function App() {
       <main className="site-main">
         <Hero />
         <Work />
+        <Background />
         <Stack />
         <Close />
       </main>
