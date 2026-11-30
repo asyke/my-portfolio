@@ -1,4 +1,5 @@
 import { site } from "../content/site";
+import ExternalLink from "./ExternalLink";
 import "./Header.scss";
 
 function Header() {
@@ -18,17 +19,15 @@ function Header() {
                 <a href="#work">Work</a>
               </li>
               <li>
+                <a href="#background">Background</a>
+              </li>
+              <li>
                 <a href={site.emailHref}>Email</a>
               </li>
               <li>
-                <a
-                  href={site.linkedin.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <ExternalLink href={site.linkedin.href}>
                   {site.linkedin.label}
-                  <span className="visually-hidden"> opens in a new tab</span>
-                </a>
+                </ExternalLink>
               </li>
             </ul>
           </nav>

@@ -27,6 +27,11 @@
   font-size: 1.0625rem;
 }
 
+.hero__links {
+  margin-top: var(--space-5);
+  font-weight: 500;
+}
+
 @media (min-width: 768px) {
   .hero {
     padding-top: var(--space-9);

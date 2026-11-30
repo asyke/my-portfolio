@@ -1,14 +1,6 @@
 import { site } from "../content/site";
+import ExternalLink from "./ExternalLink";
 import "./Close.scss";
-
-function ExternalLink({ href, children }) {
-  return (
-    <a href={href} target="_blank" rel="noreferrer">
-      {children}
-      <span className="visually-hidden"> opens in a new tab</span>
-    </a>
-  );
-}
 
 function Close() {
   const year = new Date().getFullYear();
@@ -19,8 +11,7 @@ function Close() {
         Contact
       </h2>
       <p className="close__line">
-        Write to{" "}
-        <a href={site.emailHref}>{site.email}</a>
+        Write to <a href={site.emailHref}>{site.email}</a>
         {" · "}
         <ExternalLink href={site.linkedin.href}>{site.linkedin.label}</ExternalLink>
         {" · "}
