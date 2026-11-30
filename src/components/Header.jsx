@@ -1,12 +1,11 @@
 import { site } from "../content/site";
-import ExternalLink from "./ExternalLink";
 import "./Header.scss";
 
 function Header() {
   return (
     <>
-      <a className="skip-link" href="#work">
-        Skip to work
+      <a className="skip-link" href="#main">
+        Skip to main content
       </a>
       <header className="site-header">
         <div className="site-header__inner">
@@ -14,24 +13,11 @@ function Header() {
             {site.name}
           </a>
           <nav aria-label="Primary">
-            <ul className="site-header__links">
-              <li>
-                <a href="#experience">Experience</a>
-              </li>
-              <li>
-                <a href="#work">Work</a>
-              </li>
-              <li>
-                <a href="#background">Background</a>
-              </li>
-              <li>
-                <a href={site.emailHref}>Email</a>
-              </li>
-              <li>
-                <ExternalLink href={site.linkedin.href}>
-                  {site.linkedin.label}
-                </ExternalLink>
-              </li>
+            <ul className="site-header__links" role="list">
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#work">Work</a></li>
+              <li><a href="#stack">Expertise</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
         </div>

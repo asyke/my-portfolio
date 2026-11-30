@@ -7,21 +7,18 @@ function Close() {
 
   return (
     <section id="contact" className="close" aria-labelledby="contact-heading">
-      <h2 id="contact-heading" className="close__heading">
-        Contact
-      </h2>
-      <p className="close__line">
-        Write to <a href={site.emailHref}>{site.email}</a>
-        {" · "}
-        <ExternalLink href={site.linkedin.href}>{site.linkedin.label}</ExternalLink>
-        {" · "}
-        <ExternalLink href={site.github.href}>{site.github.label}</ExternalLink>
-        {" · "}
-        <ExternalLink href={site.gitlab.href}>{site.gitlab.label}</ExternalLink>
-      </p>
-      <p className="close__copy">
-        &copy; {year} {site.name}
-      </p>
+      <h2 id="contact-heading" className="section-heading">Contact</h2>
+      <a className="action close__email" href={site.emailHref}>{site.email}</a>
+      <ul className="close__links" role="list">
+        {[site.linkedin, site.github, site.gitlab].map(({ href, label }) => (
+          <li key={href}>
+            <ExternalLink className="action" href={href}>
+              {label} <span aria-hidden="true">↗</span>
+            </ExternalLink>
+          </li>
+        ))}
+      </ul>
+      <p className="close__copy">&copy; {year} {site.name}</p>
     </section>
   );
 }

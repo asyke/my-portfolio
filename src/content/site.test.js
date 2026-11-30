@@ -4,14 +4,18 @@ import { siteData } from "./siteData.js";
 
 test("site identity is complete", () => {
   assert.equal(siteData.name, "Asylbek Ibrakhimov");
-  assert.match(siteData.role, /Chicago/);
+  assert.match(siteData.location, /Chicago/);
+  assert.match(siteData.line, /6\+ years/);
   assert.doesNotMatch(siteData.line, /\bsmall\b/i);
   assert.equal(siteData.url, "https://asylbek.dev/");
   assert.match(siteData.emailHref, /^mailto:/);
 });
 
 test("recent experience covers two employers only", () => {
-  assert.equal(siteData.experience.heading, "Recent Experience");
+  assert.equal(siteData.experience.heading, "Professional Experience");
+  assert.equal(siteData.experience.selectedHeading, "Selected Recent Roles");
+  assert.equal(siteData.experience.tenure, "6+ years in software engineering");
+  assert.match(siteData.experience.earlier, /frontend engineering and web application development/);
   assert.equal(siteData.experience.roles.length, 2);
 
   const [eidra, genpact] = siteData.experience.roles;
@@ -37,23 +41,25 @@ test("featured products stay real and ordered", () => {
   );
 
   for (const product of siteData.products) {
-    assert.ok(product.problem);
-    assert.ok(product.audience);
+    assert.ok(product.lead);
     assert.ok(product.owned);
     assert.ok(product.story);
     assert.ok(product.href.startsWith("https://"));
-    assert.ok(product.facts.length >= 3);
     assert.ok(product.architecture?.length >= 2);
     assert.ok(product.imageKey);
   }
 
   assert.equal(siteData.products[0].flagship, true);
-  assert.equal(siteData.products[0].diagram, true);
   assert.match(siteData.products[0].story, /Redis/i);
   assert.match(siteData.products[0].story, /server-sent events/i);
+  assert.match(siteData.products[0].story, /signed download links expire after 15 minutes/i);
+  assert.ok(siteData.products[0].architecture.some((item) => item.includes("idempotent")));
   assert.match(siteData.products[1].owned, /Cloudflare Workers/);
   assert.ok(siteData.products[1].curl.includes("curl"));
+  assert.match(siteData.products[1].imageAlt, /203\.0\.113\.42/);
   assert.ok(siteData.products[2].repo?.href.includes("gitlab"));
+  assert.equal(siteData.products[2].href, "https://math-ort.netlify.app/?lang=en");
+  assert.match(siteData.products[2].imageAlt, /English/);
 });
 
 test("stack distinguishes product and professional tools", () => {

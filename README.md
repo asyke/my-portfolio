@@ -15,10 +15,10 @@ Live: [https://asylbek.dev](https://asylbek.dev) · Netlify: [https://asylbek.ne
 
 ## Architecture
 
-Single-page site composed from section components. Copy, URLs, and stack labels live in [`src/content/site.js`](src/content/site.js). Screenshots live in `src/assets/work/`.
+Single-page site composed from section components. Copy, URLs, and stack labels live in [`src/content/siteData.js`](src/content/siteData.js). Screenshots live in `src/assets/work/`.
 
 ```
-Header → Hero → Selected work → Background → Stack → Contact
+Header → Introduction → Professional Experience → Selected Work → Technical Expertise → Contact
 ```
 
 Old routes (`/about`, `/projects`, `/contact`) redirect to `/` via [`public/_redirects`](public/_redirects).
@@ -39,6 +39,7 @@ npm run dev
 | `npm run preview` | Preview the production build |
 | `npm run lint` | ESLint |
 | `npm test` | Content smoke tests |
+| `npm run og` | Regenerate the social card with Chrome or Chromium. Set `CHROME_PATH` to specify the browser executable. |
 
 ## Production build
 
@@ -55,13 +56,13 @@ Netlify builds with `npm run build` and publishes `dist`, configured in [`netlif
 
 ## Content
 
-Edit [`src/content/site.js`](src/content/site.js) for hero copy, product case notes, background, stack, and links. Replace WebP screenshots under `src/assets/work/` when product UIs change.
+Edit [`src/content/siteData.js`](src/content/siteData.js) for hero copy, experience, products, technical expertise, and links. Replace WebP screenshots under `src/assets/work/` when product UIs change.
 
 ## Accessibility
 
-- One `h1`, then section `h2`s and product `h3`s
-- Skip link to Selected work
+- One `h1`, with nested section, role, and product headings
+- Skip link to main content
 - Visible focus styles
 - External links announce a new tab
-- `prefers-reduced-motion` respected
-- Sticky header offset via `scroll-padding-top`
+- Native keyboard-operable engineering notes
+- Sticky desktop header with a matching anchor offset

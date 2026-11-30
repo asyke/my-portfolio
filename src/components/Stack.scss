@@ -1,60 +1,48 @@
-.stack {
-  margin-top: var(--space-9);
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--rule);
-}
-
-.stack__heading {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: var(--space-3);
-}
-
 .stack__intro {
-  max-width: var(--prose-measure);
+  max-width: 67ch;
+  margin-top: 1rem;
   color: var(--muted);
-  margin-bottom: var(--space-5);
 }
 
 .stack__groups {
   display: grid;
-  gap: var(--space-5);
-  margin: 0;
+  gap: 0 2rem;
+  margin: clamp(1.45rem, 3vw, 2rem) 0 0;
+}
+
+.stack__group {
+  padding-block: 1rem 1.2rem;
+  border-top: 1px solid var(--rule);
 }
 
 .stack__group dt {
-  font-weight: 500;
-  margin-bottom: var(--space-1);
+  margin-bottom: 0.45rem;
+  font: 600 1.3rem/1.2 var(--font-serif);
 }
 
 .stack__group dd {
+  display: grid;
+  gap: 0.4rem;
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
 }
 
 .stack__items {
-  color: var(--ink);
+  color: var(--accent);
+  font: 0.85rem/1.65 var(--font-mono);
 }
 
 .stack__note {
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 620px) {
   .stack__groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6);
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1000px) {
   .stack__groups {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
