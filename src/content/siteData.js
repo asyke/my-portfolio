@@ -1,7 +1,7 @@
 export const siteData = {
   name: "Asylbek Ibrakhimov",
-  role: "Full-stack software engineer based in Chicago.",
-  line: "I build reliable web applications and independent products, from the interfaces people use to the services that keep them running.",
+  role: "Senior full-stack software engineer based in Chicago.",
+  line: "Six years shipping production React, Angular, and Node.js systems, plus the independent products below, from the interfaces people use to the services that keep them running.",
   email: "asylbek.ibrahimov@gmail.com",
   emailHref: "mailto:asylbek.ibrahimov@gmail.com",
   url: "https://asylbek.dev/",
@@ -22,6 +22,70 @@ export const siteData = {
     paragraphs: [
       "I work on enterprise web applications as a full-stack engineer: React, Angular, Next.js, and TypeScript on the client; backend services and API integrations behind them; authentication and authorization when access has to be correct; and the cloud, CI/CD, and automated end-to-end tests that keep delivery moving.",
       "That same practice shows up in products I ship myself. I own the interface, the processing path, deployment, and the privacy and reliability choices users notice. Day to day that includes production troubleshooting, cross-functional collaboration, code review, and technical decisions that have to hold after launch.",
+    ],
+  },
+  experience: {
+    heading: "Experience",
+    roles: [
+      {
+        company: "Eidra",
+        title: "Web Developer",
+        location: "Chicago, IL",
+        start: "Dec 2025",
+        end: "Present",
+        points: [
+          "Ship features in a large-scale Next.js (App Router) application in TypeScript, including server actions, service-layer architecture, and caching strategy decisions.",
+          "Review code and hold the line on standards — React Hook Form, Zod, component boundaries — across sprint cycles.",
+          "Cut load times with SSR, SSG, and tuned data fetching; deploy through Vercel preview and production environments.",
+          "Troubleshoot production issues using New Relic for monitoring and observability.",
+        ],
+      },
+      {
+        company: "Genpact",
+        contractFor: "Ryan Specialty",
+        title: "Software Engineer",
+        location: "Chicago, IL",
+        start: "Aug 2023",
+        end: "Dec 2025",
+        points: [
+          "Led development of three production Angular applications, including a dynamic insurance quoting tool (Angular, RxJS) that processes 1,000+ transactions a day and cut quoting time 35%.",
+          "Built the backend services behind them in Node.js (InversifyJS) and Go — REST APIs structured as clean service layers, with MongoDB indexing and query tuning for response time.",
+          "Took CI/CD from slow and manual to 30% faster deploys; deployed to GCP and Kubernetes, including IPsec tunnels between GCP and Azure for secure inter-cloud transfer.",
+          "Mentored junior engineers, cutting onboarding time by 25%.",
+        ],
+      },
+      {
+        company: "Cargo Fleet",
+        title: "Frontend Developer",
+        location: "Chicago, IL",
+        start: "Feb 2021",
+        end: "Aug 2023",
+        points: [
+          "Built React and TypeScript interfaces, improving load times enough to cut bounce rate 20% and lift engagement 15%.",
+          "Integrated REST APIs with error handling built for resilience, working directly with backend and product teams on delivery.",
+        ],
+      },
+      {
+        company: "Vixlet",
+        title: "Frontend Developer",
+        location: "Los Angeles, CA",
+        start: "Dec 2019",
+        end: "Dec 2020",
+        points: [
+          "Built the UI for a sports-focused social platform in React and SASS, growing traffic 15% and engagement 10%.",
+          "Built the shared component library the rest of the frontend was assembled from.",
+        ],
+      },
+      {
+        company: "ACTED",
+        title: "Project Engineer",
+        location: "Bishkek, Kyrgyzstan",
+        start: "Nov 2016",
+        end: "Aug 2019",
+        points: [
+          "Automated data collection and reporting with Excel macros and scripts, cutting manual reporting effort in half, and built the SQL system and dashboards that replaced it.",
+        ],
+      },
     ],
   },
   products: [
@@ -47,6 +111,13 @@ export const siteData = {
         "Adobe PDF Services for Office export, with temporary file retention and signed download expiry.",
       ],
       diagram: true,
+      tradeoffs: [
+        "A queue instead of handling conversions inline: large files and Adobe round-trips are too slow for one request/response cycle, and a queue lets a worker recover a stuck job instead of losing it to a timeout.",
+        "Claim-once idempotency instead of trusting the client: a retried request or a double click on a slow connection would otherwise enqueue, and for paid tools charge, the same job twice. The fix lives in job state, not in client-side debouncing.",
+        "SSE instead of WebSockets for progress: updates are one-directional and infrequent, and SSE survives ordinary HTTP infrastructure without the connection-management cost a bidirectional channel would add.",
+        "Browser-side conversion for eligible image jobs instead of routing everything through the API: it keeps those files off the server entirely, which is both the privacy promise and the cheapest way to cut load for the highest-volume job type.",
+        "Adobe PDF Services for Office export instead of a homegrown converter: format fidelity for PPTX/DOCX/XLSX is hard to get right, and the tradeoff is a per-call cost and a dependency on someone else's API being up.",
+      ],
       facts: [
         "Next.js 16 · Netlify",
         "Express · Redis · Render",
@@ -76,6 +147,12 @@ export const siteData = {
         "ip-address-api Worker handles /api/*; the web Worker can forward through a service binding.",
         "curl https://whatismyiper.com returns the address as text; ?format=json returns structured fields.",
         "Optional browser checks for the other IP family time out after three seconds instead of blocking the page.",
+      ],
+      tradeoffs: [
+        "Two Workers instead of one: the API has to stay curl-friendly, plain text, fast, no HTML, while the web Worker's job is to render a page. Splitting them let each evolve independently, connected by a service binding instead of a public round-trip.",
+        "CF-Connecting-IP instead of a client-reported value: it can't be spoofed by script on the page and is available before any script runs, which matters for a product whose entire value is the address a request actually presented.",
+        "Cloudflare's own request data instead of a third-party geo-IP database: no extra lookup or vendor dependency, at the cost of coarser city and region accuracy, so those fields are labeled approximate rather than exact.",
+        "A three-second timeout on the optional other-IP-family check instead of waiting for it to finish: a dual-stack check can hang on some networks, and failing fast matters more here than completing every check.",
       ],
       facts: [
         "Cloudflare Workers",
@@ -108,6 +185,10 @@ export const siteData = {
         "React frontend with a Node.js API and MongoDB.",
         "Email-backed auth flows with SendGrid.",
         "GitLab CI for build and deploy to Netlify-hosted environments.",
+      ],
+      tradeoffs: [
+        "MongoDB instead of a relational schema: the question bank and analytics shape kept changing while iterating solo, and a flexible schema meant not writing a migration for every new question type.",
+        "GitLab CI instead of manual deploys: as the only maintainer, a repeatable pipeline mattered more than deploy speed. It removes the one-off upload as a point of failure.",
       ],
       facts: [
         "React · Node.js",

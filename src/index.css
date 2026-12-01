@@ -4,7 +4,10 @@
   --muted: #57534e;
   --rule: #e7e2d9;
   --surface: #fffcf8;
-  --focus: #1c1917;
+  --accent: #2e4057;
+  --accent-ink: #f6f4ef;
+  --accent-soft: rgba(46, 64, 87, 0.08);
+  --focus: var(--accent);
 
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
@@ -90,12 +93,26 @@ a {
 }
 
 a:hover {
-  color: var(--muted);
+  color: var(--accent);
 }
 
 a:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+h2[id$="-heading"] {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+h2[id$="-heading"]::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 2px;
+  background: var(--accent);
 }
 
 .visually-hidden {

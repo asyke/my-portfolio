@@ -53,22 +53,32 @@ function Work() {
                   </ul>
                 </details>
               ) : null}
+              {product.tradeoffs?.length ? (
+                <details className="product__details">
+                  <summary>Tradeoffs</summary>
+                  <ul>
+                    {product.tradeoffs.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
               <ul className="product__facts">
                 {product.facts.map((fact) => (
                   <li key={fact}>{fact}</li>
                 ))}
               </ul>
               <p className="product__links">
-                <ExternalLink href={product.href}>
-                  Visit {product.name}
+                <ExternalLink className="product__cta" href={product.href}>
+                  Visit {product.name} <span aria-hidden="true">→</span>
                 </ExternalLink>
                 {product.repo ? (
-                  <>
-                    {" · "}
-                    <ExternalLink href={product.repo.href}>
-                      {product.repo.label}
-                    </ExternalLink>
-                  </>
+                  <ExternalLink
+                    className="product__repo-link"
+                    href={product.repo.href}
+                  >
+                    {product.repo.label}
+                  </ExternalLink>
                 ) : null}
               </p>
             </div>

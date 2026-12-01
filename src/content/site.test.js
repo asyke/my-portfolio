@@ -10,6 +10,21 @@ test("site identity is complete", () => {
   assert.match(siteData.emailHref, /^mailto:/);
 });
 
+test("experience lists real roles with dates and points", () => {
+  assert.ok(siteData.experience.roles.length >= 4);
+
+  for (const role of siteData.experience.roles) {
+    assert.ok(role.company);
+    assert.ok(role.title);
+    assert.ok(role.location);
+    assert.ok(role.start);
+    assert.ok(role.end);
+    assert.ok(role.points.length >= 1);
+  }
+
+  assert.equal(siteData.experience.roles[0].company, "Eidra");
+});
+
 test("featured products stay real and ordered", () => {
   assert.deepEqual(
     siteData.products.map((product) => product.id),
@@ -24,6 +39,7 @@ test("featured products stay real and ordered", () => {
     assert.ok(product.href.startsWith("https://"));
     assert.ok(product.facts.length >= 3);
     assert.ok(product.architecture?.length >= 2);
+    assert.ok(product.tradeoffs?.length >= 2);
     assert.ok(product.imageKey);
   }
 
