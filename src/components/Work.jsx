@@ -53,6 +53,16 @@ function Work() {
                   </ul>
                 </details>
               ) : null}
+              {product.tradeoffs?.length ? (
+                <details className="product__details">
+                  <summary>Tradeoffs</summary>
+                  <ul>
+                    {product.tradeoffs.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </details>
+              ) : null}
               <ul className="product__facts">
                 {product.facts.map((fact) => (
                   <li key={fact}>{fact}</li>

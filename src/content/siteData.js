@@ -47,6 +47,13 @@ export const siteData = {
         "Adobe PDF Services for Office export, with temporary file retention and signed download expiry.",
       ],
       diagram: true,
+      tradeoffs: [
+        "A queue instead of handling conversions inline: large files and Adobe round-trips are too slow for one request/response cycle, and a queue lets a worker recover a stuck job instead of losing it to a timeout.",
+        "Claim-once idempotency instead of trusting the client: a retried request or a double click on a slow connection would otherwise enqueue, and for paid tools charge, the same job twice. The fix lives in job state, not in client-side debouncing.",
+        "SSE instead of WebSockets for progress: updates are one-directional and infrequent, and SSE survives ordinary HTTP infrastructure without the connection-management cost a bidirectional channel would add.",
+        "Browser-side conversion for eligible image jobs instead of routing everything through the API: it keeps those files off the server entirely, which is both the privacy promise and the cheapest way to cut load for the highest-volume job type.",
+        "Adobe PDF Services for Office export instead of a homegrown converter: format fidelity for PPTX/DOCX/XLSX is hard to get right, and the tradeoff is a per-call cost and a dependency on someone else's API being up.",
+      ],
       facts: [
         "Next.js 16 · Netlify",
         "Express · Redis · Render",
@@ -76,6 +83,12 @@ export const siteData = {
         "ip-address-api Worker handles /api/*; the web Worker can forward through a service binding.",
         "curl https://whatismyiper.com returns the address as text; ?format=json returns structured fields.",
         "Optional browser checks for the other IP family time out after three seconds instead of blocking the page.",
+      ],
+      tradeoffs: [
+        "Two Workers instead of one: the API has to stay curl-friendly, plain text, fast, no HTML, while the web Worker's job is to render a page. Splitting them let each evolve independently, connected by a service binding instead of a public round-trip.",
+        "CF-Connecting-IP instead of a client-reported value: it can't be spoofed by script on the page and is available before any script runs, which matters for a product whose entire value is the address a request actually presented.",
+        "Cloudflare's own request data instead of a third-party geo-IP database: no extra lookup or vendor dependency, at the cost of coarser city and region accuracy, so those fields are labeled approximate rather than exact.",
+        "A three-second timeout on the optional other-IP-family check instead of waiting for it to finish: a dual-stack check can hang on some networks, and failing fast matters more here than completing every check.",
       ],
       facts: [
         "Cloudflare Workers",
@@ -108,6 +121,10 @@ export const siteData = {
         "React frontend with a Node.js API and MongoDB.",
         "Email-backed auth flows with SendGrid.",
         "GitLab CI for build and deploy to Netlify-hosted environments.",
+      ],
+      tradeoffs: [
+        "MongoDB instead of a relational schema: the question bank and analytics shape kept changing while iterating solo, and a flexible schema meant not writing a migration for every new question type.",
+        "GitLab CI instead of manual deploys: as the only maintainer, a repeatable pipeline mattered more than deploy speed. It removes the one-off upload as a point of failure.",
       ],
       facts: [
         "React · Node.js",

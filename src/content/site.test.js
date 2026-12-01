@@ -24,6 +24,7 @@ test("featured products stay real and ordered", () => {
     assert.ok(product.href.startsWith("https://"));
     assert.ok(product.facts.length >= 3);
     assert.ok(product.architecture?.length >= 2);
+    assert.ok(product.tradeoffs?.length >= 2);
     assert.ok(product.imageKey);
   }
 
