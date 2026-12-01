@@ -69,16 +69,16 @@ function Work() {
                 ))}
               </ul>
               <p className="product__links">
-                <ExternalLink href={product.href}>
-                  Visit {product.name}
+                <ExternalLink className="product__cta" href={product.href}>
+                  Visit {product.name} <span aria-hidden="true">→</span>
                 </ExternalLink>
                 {product.repo ? (
-                  <>
-                    {" · "}
-                    <ExternalLink href={product.repo.href}>
-                      {product.repo.label}
-                    </ExternalLink>
-                  </>
+                  <ExternalLink
+                    className="product__repo-link"
+                    href={product.repo.href}
+                  >
+                    {product.repo.label}
+                  </ExternalLink>
                 ) : null}
               </p>
             </div>

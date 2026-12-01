@@ -26,6 +26,9 @@ function Experience() {
               </h3>
               <p className="role__meta">
                 {role.location} · {role.start}–{role.end}
+                {role.end === "Present" ? (
+                  <span className="role__current">Current</span>
+                ) : null}
               </p>
             </div>
             <ul className="role__points">

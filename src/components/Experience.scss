@@ -15,16 +15,40 @@
 }
 
 .experience__list {
+  position: relative;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 var(--space-6);
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
 }
 
+.experience__list::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--rule);
+}
+
 .role {
+  position: relative;
   max-width: var(--prose-measure);
+}
+
+.role::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--space-6) + 1px);
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--paper);
 }
 
 .role__header {
@@ -48,6 +72,18 @@
 .role__meta {
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+.role__current {
+  margin-left: var(--space-3);
+  padding: 1px var(--space-2);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .role__points {
