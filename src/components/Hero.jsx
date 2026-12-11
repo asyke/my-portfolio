@@ -8,7 +8,10 @@ function Hero() {
       <h1 id="site-name" className="hero__name">
         {site.name}
       </h1>
-      <p className="hero__role">{site.role}</p>
+      <p className="hero__role">
+        <span className="hero__role-bar" aria-hidden="true" />
+        {site.role}
+      </p>
       <p className="hero__line">{site.line}</p>
       <p className="hero__links">
         <a href="#work">Selected work</a>

@@ -22,6 +22,9 @@ function Header() {
                 <a href="#background">Background</a>
               </li>
               <li>
+                <a href="#experience">Experience</a>
+              </li>
+              <li>
                 <a href={site.emailHref}>Email</a>
               </li>
               <li>
